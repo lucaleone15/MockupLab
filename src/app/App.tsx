@@ -12,6 +12,7 @@ import { UpdateBanner } from '@/pwa/UpdateBanner';
 import { useUi } from '@/store/ui';
 import { Home } from '@/home/Home';
 import { About } from '@/home/About';
+import { News } from '@/home/News';
 
 const webgl = hasWebGL2();
 
@@ -62,6 +63,8 @@ export function App() {
           <Home />
         ) : screen === 'about' ? (
           <About />
+        ) : screen === 'news' ? (
+          <News />
         ) : (
           <Suspense fallback={null}>
             <Editor screen={screen} />

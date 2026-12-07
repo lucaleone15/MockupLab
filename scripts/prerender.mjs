@@ -3,13 +3,14 @@
 // JavaScript read the page, and phones paint it before the app starts. React then replaces it.
 //   dist/index.html    → / (French)        dist/en/index.html → /en/ (English)
 //   dist/a-propos.html → /a-propos         dist/en/about.html → /en/about (the about page, .htaccess serves them)
+//   dist/nouveautes.html → /nouveautes     dist/en/whats-new.html → /en/whats-new (what's new, the same way)
 // The snapshot is the scroll story as a phone first sees it (the same markup fits every size; the 3D comes in
 // when the app starts). The editor addresses (/studio…) keep the splash instead.
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { ABOUT_PATH, AUTHOR, HEAD, REPO, SITE_URL } from './seo.mjs';
+import { ABOUT_PATH, AUTHOR, NEWS_PATH, HEAD, REPO, SITE_URL } from './seo.mjs';
 import { fr } from '../src/i18n/fr.ts';
 import { en } from '../src/i18n/en.ts';
 
@@ -41,17 +42,31 @@ async function snapshot(path) {
   });
 }
 
-/** The head of a page: the landing (its FAQ as structured data) or the about page. */
+/** The pages besides the landing: their addresses and the i18n prefix of their title and description. */
+const SUBPAGES = { about: ABOUT_PATH, news: NEWS_PATH };
+const metaOf = (kind, lang) => {
+  const dict = lang === 'en' ? en : fr;
+  return kind === 'home' ? HEAD[lang] : { ...HEAD[lang], title: dict[`${kind}.meta.title`], description: dict[`${kind}.meta.description`] };
+};
+
+/** The head of a page: the landing (its FAQ as structured data), the about page or what's new. */
 function headFor(lang, faq, kind) {
   const about = kind === 'about';
-  const dict = lang === 'en' ? en : fr;
-  const h = about ? { ...HEAD[lang], title: dict['about.meta.title'], description: dict['about.meta.description'] } : HEAD[lang];
+  const paths = SUBPAGES[kind];
+  const h = metaOf(kind, lang);
   const home = `${SITE_URL}${lang === 'en' ? '/en/' : '/'}`;
-  const url = about ? SITE_URL + ABOUT_PATH[lang] : home;
-  const alternates = about ? { fr: SITE_URL + ABOUT_PATH.fr, en: SITE_URL + ABOUT_PATH.en } : { fr: `${SITE_URL}/`, en: `${SITE_URL}/en/` };
+  const url = paths ? SITE_URL + paths[lang] : home;
+  const alternates = paths ? { fr: SITE_URL + paths.fr, en: SITE_URL + paths.en } : { fr: `${SITE_URL}/`, en: `${SITE_URL}/en/` };
   const image = SITE_URL + h.ogImage;
   const person = { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url, sameAs: AUTHOR.sameAs, jobTitle: AUTHOR.jobTitle[lang], address: { '@type': 'PostalAddress', addressCountry: 'CH' } };
-  const ld = about
+  const ld = kind === 'news'
+    ? {
+        '@context': 'https://schema.org',
+        '@graph': [
+          { '@type': 'WebPage', name: h.title, url, description: h.description, inLanguage: lang, author: person, about: { '@type': 'SoftwareApplication', name: 'MockupLab', url: home } },
+        ],
+      }
+    : about
     ? {
         '@context': 'https://schema.org',
         '@graph': [
@@ -109,7 +124,7 @@ function headFor(lang, faq, kind) {
     // the static landing is for phones, crawlers and still motion; editor addresses keep the splash
     // (!important: the splash carries an inline display)
     `<style>[data-splash]{display:none!important}html.app-route #root[data-prerendered]{display:none}html.app-route [data-splash]{display:grid!important;position:fixed;inset:0}</style>`,
-    `<script>if(!/^\\/((en\\/?)?|a-propos\\/?|en\\/about\\/?)$/.test(location.pathname))document.documentElement.classList.add('app-route')</script>`,
+    `<script>if(!/^\\/((en\\/?)?|a-propos\\/?|en\\/about\\/?|nouveautes\\/?|en\\/whats-new\\/?)$/.test(location.pathname))document.documentElement.classList.add('app-route')</script>`,
   ].join('\n    ');
 }
 
@@ -125,12 +140,13 @@ const PAGES = [
   { lang: 'en', kind: 'home', path: '/en/', out: 'dist/en/index.html' },
   { lang: 'fr', kind: 'about', path: ABOUT_PATH.fr, out: 'dist/a-propos.html' },
   { lang: 'en', kind: 'about', path: ABOUT_PATH.en, out: 'dist/en/about.html' },
+  { lang: 'fr', kind: 'news', path: NEWS_PATH.fr, out: 'dist/nouveautes.html' },
+  { lang: 'en', kind: 'news', path: NEWS_PATH.en, out: 'dist/en/whats-new.html' },
 ];
 for (const { lang, kind, path, out } of PAGES) {
   const { html, faq } = await snapshot(path);
   if (kind === 'home' && faq.length !== 6) throw new Error(`${lang}: expected 6 FAQ entries, got ${faq.length}`);
-  const dict = lang === 'en' ? en : fr;
-  const h = kind === 'about' ? { title: dict['about.meta.title'], description: dict['about.meta.description'] } : HEAD[lang];
+  const h = metaOf(kind, lang);
   let page = template
     .replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(h.title)}</title>`)
@@ -160,7 +176,7 @@ if (entry) rmSync(`dist/${entry}`);
 const rev = (f) => createHash('md5').update(readFileSync(f)).digest('hex');
 let sw = readFileSync('dist/sw.js', 'utf8');
 const before = sw;
-const pages = ['index.html', 'en/index.html', 'a-propos.html', 'en/about.html'];
+const pages = ['index.html', 'en/index.html', 'a-propos.html', 'en/about.html', 'nouveautes.html', 'en/whats-new.html'];
 sw = sw.replace(/\{url:"index\.html",revision:"[0-9a-f]+"\}/, pages.map((f) => `{url:"${f}",revision:"${rev(`dist/${f}`)}"}`).join(','));
 if (sw === before) throw new Error('index.html not found in the service worker precache list');
 writeFileSync('dist/sw.js', sw);

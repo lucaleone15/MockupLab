@@ -1,7 +1,7 @@
 import { FolderOpen } from 'lucide-react';
-import { useT } from '@/i18n';
+import { useT, type I18nKey } from '@/i18n';
 import { useLibrary } from '@/library/store';
-import { useUi } from '@/store/ui';
+import { useUi, type Screen } from '@/store/ui';
 import { cx } from '@/ui/primitives';
 import { LangSwitch } from './LangSwitch';
 import { Logo } from './Logo';
@@ -13,6 +13,12 @@ export const TOP_BAR = 60;
 export const BAR = 'glass-float pointer-events-auto flex h-12 w-full items-center rounded-full';
 /** The band that holds it (named for the screen change: the bar stays put while the page under it changes). */
 export const BAND = 'flex items-center px-3 max-md:px-2';
+
+/** The pages to read, in the bar. */
+const PAGES: [Screen, I18nKey][] = [
+  ['news', 'news.nav'],
+  ['about', 'home.credit.about'],
+];
 
 /** The empty project autosaved on a first visit is not worth listing. */
 const worth = (m: { name: string; exportCount: number; assets: string[] }) => (m.name && m.name !== 'Untitled') || m.exportCount > 0 || m.assets.length > 0;
@@ -33,18 +39,21 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
         <div data-testid="site-header" className={cx(BAR, 'pl-4 pr-1.5 max-sm:pl-3')}>
           <Logo tone={light ? undefined : 'light'} shrink />
           <nav aria-label={t('screen.home')} className="ml-5 flex items-center gap-0.5 max-sm:ml-2">
-            <a
-              href={urlOf('about')}
-              aria-current={screen === 'about' ? 'page' : undefined}
-              data-testid="nav-about"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('about');
-              }}
-              className={cx(link, screen === 'about' ? 'text-fg' : 'text-fg-muted')}
-            >
-              {t('home.credit.about')}
-            </a>
+            {PAGES.map(([page, label]) => (
+              <a
+                key={page}
+                href={urlOf(page)}
+                aria-current={screen === page ? 'page' : undefined}
+                data-testid={`nav-${page}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate(page);
+                }}
+                className={cx(link, screen === page ? 'text-fg' : 'text-fg-muted')}
+              >
+                {t(label)}
+              </a>
+            ))}
             {hasProjects && (
               <button type="button" aria-label={t('home.myProjects')} onClick={() => useUi.getState().setAllProjectsOpen(true)} className={cx(link, 'text-fg-muted')}>
                 <FolderOpen size={16} aria-hidden className="sm:hidden" />

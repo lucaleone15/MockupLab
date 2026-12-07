@@ -52,24 +52,27 @@ for (const [lang, file, dict, url] of [
   check(/\[data-splash\]\{display:none!important\}/.test(html), `${file}: the splash stays hidden on the landing`);
 }
 
-// the about page, in each language
-for (const [lang, file, dict, url, other] of [
-  ['fr', 'a-propos.html', fr, `${SITE_URL}/a-propos`, `${SITE_URL}/en/about`],
-  ['en', 'en/about.html', en, `${SITE_URL}/en/about`, `${SITE_URL}/a-propos`],
+// the about and what's-new pages, in each language
+for (const [kind, lang, file, dict, url, other] of [
+  ['about', 'fr', 'a-propos.html', fr, `${SITE_URL}/a-propos`, `${SITE_URL}/en/about`],
+  ['about', 'en', 'en/about.html', en, `${SITE_URL}/en/about`, `${SITE_URL}/a-propos`],
+  ['news', 'fr', 'nouveautes.html', fr, `${SITE_URL}/nouveautes`, `${SITE_URL}/en/whats-new`],
+  ['news', 'en', 'en/whats-new.html', en, `${SITE_URL}/en/whats-new`, `${SITE_URL}/nouveautes`],
 ]) {
   const html = read(file);
   check(html.length > 0, `${file} exists`);
   check(attr(html, /<html[^>]*\slang="([^"]+)"/) === lang, `${file}: <html lang="${lang}">`);
   const body = html.slice(html.indexOf('<body'));
   const h1 = decode(attr(body, /<h1[^>]*>([\s\S]*?)<\/h1>/)?.replace(/<[^>]+>/g, ''));
-  check(h1 === dict['about.title'], `${file}: prerendered <h1> is the about title (${h1})`);
-  check(decode(attr(html, /<title>([^<]*)<\/title>/)) === dict['about.meta.title'], `${file}: <title> ${dict['about.meta.title']}`);
+  check(h1 === dict[`${kind}.title`], `${file}: prerendered <h1> is the page title (${h1})`);
+  check(decode(attr(html, /<title>([^<]*)<\/title>/)) === dict[`${kind}.meta.title`], `${file}: <title> ${dict[`${kind}.meta.title`]}`);
   const desc = decode(attr(html, /<meta name="description" content="([^"]*)"/));
-  check(desc === dict['about.meta.description'] && desc.length >= 120 && desc.length <= 170, `${file}: description (${desc?.length} chars)`);
+  check(desc === dict[`${kind}.meta.description`] && desc.length >= 120 && desc.length <= 170, `${file}: description (${desc?.length} chars)`);
   check(attr(html, /<link rel="canonical" href="([^"]+)"/) === url, `${file}: canonical ${url}`);
   check(html.includes(`hreflang="${lang === 'fr' ? 'en' : 'fr'}" href="${other}"`), `${file}: hreflang to ${other}`);
-  check(/"@type":"AboutPage"/.test(html) && /"addressCountry":"CH"/.test(html), `${file}: AboutPage JSON-LD, author in Switzerland`);
-  check(/<div id="root" data-prerendered="about">/.test(body), `${file}: about page marked as prerendered`);
+  if (kind === 'about') check(/"@type":"AboutPage"/.test(html) && /"addressCountry":"CH"/.test(html), `${file}: AboutPage JSON-LD, author in Switzerland`);
+  else check(/"@type":"WebPage"/.test(html) && (body.match(/data-testid="release"/g) ?? []).length >= 5, `${file}: WebPage JSON-LD and the releases in the HTML`);
+  check(new RegExp(`<div id="root" data-prerendered="${kind}">`).test(body), `${file}: ${kind} page marked as prerendered`);
 }
 
 const robots = read('robots.txt');

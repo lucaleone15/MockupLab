@@ -28,4 +28,6 @@ export const AUTHOR = {
 };
 /** The about page's address in each language (src/shell/route.ts). */
 export const ABOUT_PATH = { fr: '/a-propos', en: '/en/about' };
+/** The what's-new page's address in each language. */
+export const NEWS_PATH = { fr: '/nouveautes', en: '/en/whats-new' };
 export const REPO = 'https://github.com/lucaleone15/MockupLab';

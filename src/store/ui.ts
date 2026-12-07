@@ -3,10 +3,10 @@ import { create } from 'zustand';
 export type Theme = 'dark' | 'light';
 /** What the user picked: follow the system, or force one theme. */
 export type ThemePref = 'auto' | 'light' | 'dark';
-/** The landing, the about page and the three modes. */
-export type Screen = 'home' | 'about' | 'quick' | 'project' | 'studio';
+/** The landing, the about and what's-new pages, and the three modes. */
+export type Screen = 'home' | 'about' | 'news' | 'quick' | 'project' | 'studio';
 /** The screens that open the editor. */
-export type Mode = Exclude<Screen, 'home' | 'about'>;
+export type Mode = Exclude<Screen, 'home' | 'about' | 'news'>;
 export type StudioPage = 'devices' | 'settings' | 'decor' | 'light' | 'camera' | 'text' | 'brand';
 
 interface UiState {
@@ -79,10 +79,13 @@ function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
 }
 
-/** The about page's addresses start on it: the prerendered page hydrates (and renders on the server, which reads
- * the initial state) as itself. The router sets every other screen. */
-const firstScreen = (): Screen =>
-  typeof location !== 'undefined' && /^(a-propos|en\/about)\/?$/.test(location.pathname.slice(import.meta.env.BASE_URL.length)) ? 'about' : 'home';
+/** The about and what's-new pages' addresses start on them: the prerendered page hydrates (and renders on the
+ * server, which reads the initial state) as itself. The router sets every other screen. */
+const firstScreen = (): Screen => {
+  if (typeof location === 'undefined') return 'home';
+  const path = location.pathname.slice(import.meta.env.BASE_URL.length).replace(/\/$/, '');
+  return /^(a-propos|en\/about)$/.test(path) ? 'about' : /^(nouveautes|en\/whats-new)$/.test(path) ? 'news' : 'home';
+};
 
 export const useUi = create<UiState>((set) => ({
   theme: resolve(readPref()),

@@ -14,23 +14,24 @@ const BASE = import.meta.env.BASE_URL;
 export const SCREEN_PATH: Record<Screen, string> = {
   home: '',
   about: 'a-propos',
+  news: 'nouveautes',
   quick: 'rapide',
   project: 'projet',
   studio: 'studio',
 };
 
 /** Where an English address differs (…/en/about, not …/en/a-propos). */
-const EN_PATH: Partial<Record<Screen, string>> = { about: 'about' };
+const EN_PATH: Partial<Record<Screen, string>> = { about: 'about', news: 'whats-new' };
 
 /** Address of a screen in a language (default: the current one), e.g. /studio, /en/studio, /en/, /a-propos, /en/about. */
 export const urlOf = (screen: Screen, lang: Lang = useLang.getState().lang) =>
   BASE + (lang === 'en' ? 'en/' + (EN_PATH[screen] ?? SCREEN_PATH[screen]) : SCREEN_PATH[screen]);
 
 /** Screens that can be opened in this version. */
-export const AVAILABLE: Record<Screen, boolean> = { home: true, about: true, quick: true, project: true, studio: true };
+export const AVAILABLE: Record<Screen, boolean> = { home: true, about: true, news: true, quick: true, project: true, studio: true };
 
-/** Screens shown as a page to read (no editor, no project): the landing and the about page. */
-export const isPage = (screen: Screen) => screen === 'home' || screen === 'about';
+/** Screens shown as a page to read (no editor, no project): the landing, the about and what's-new pages. */
+export const isPage = (screen: Screen) => screen === 'home' || screen === 'about' || screen === 'news';
 
 /** The modes, main one first: Studio · Rapide · Projet. */
 export const MODE_ORDER: Screen[] = ['studio', 'quick', 'project'];

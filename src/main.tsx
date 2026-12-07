@@ -4,7 +4,7 @@ import './index.css';
 import { App } from './app/App';
 import { useLang } from './i18n';
 import { isPage, screenFromLocation } from './shell/route';
-import { markProjectReady } from './store/ready';
+import { markProjectReady, projectReady } from './store/ready';
 
 document.documentElement.lang = useLang.getState().lang;
 
@@ -45,6 +45,10 @@ void import('./models/glb/userModels')
     void import('./library/thumbs').then((m) => m.startThumbs());
     void import('./pwa/update').then((m) => m.startUpdates());
   });
+
+// The automation API (window.mockuplab), for the MCP server and scripts: only when the address asks for it.
+if (new URLSearchParams(location.search).has('automation'))
+  void projectReady.then(() => import('./automation/api')).then((m) => m.install());
 
 if (import.meta.env.DEV) {
   // Hooks for the visual test scripts (scripts/shoot.mjs).

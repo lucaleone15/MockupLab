@@ -94,7 +94,7 @@ const LEAD: Record<StoryChapter, I18nKey> = {
   clients: 'home.clients.lead',
   modes: 'home.modes.lead',
 };
-const MODE_SHOTS: Record<Screen, string> = { home: '', about: '', studio: 'studio-marble.webp', quick: 'studio-podium.webp', project: 'clients-pack.webp' };
+const MODE_SHOTS: Record<Screen, string> = { home: '', about: '', news: '', studio: 'studio-marble.webp', quick: 'studio-podium.webp', project: 'clients-pack.webp' };
 /** The modes at work (the « modes » chapter). */
 const MODE_SCREENS: Record<Mode, string> = { studio: 'studio-ui.jpg', quick: 'mode-quick.jpg', project: 'mode-project.jpg' };
 
