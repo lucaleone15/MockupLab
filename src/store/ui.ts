@@ -4,9 +4,9 @@ export type Theme = 'dark' | 'light';
 /** What the user picked: follow the system, or force one theme. */
 export type ThemePref = 'auto' | 'light' | 'dark';
 /** The landing, the about and what's-new pages, and the three modes. */
-export type Screen = 'home' | 'about' | 'news' | 'quick' | 'project' | 'studio';
+export type Screen = 'home' | 'about' | 'news' | 'mcp' | 'quick' | 'project' | 'studio';
 /** The screens that open the editor. */
-export type Mode = Exclude<Screen, 'home' | 'about' | 'news'>;
+export type Mode = Exclude<Screen, 'home' | 'about' | 'news' | 'mcp'>;
 export type StudioPage = 'devices' | 'settings' | 'decor' | 'light' | 'camera' | 'text' | 'brand';
 
 interface UiState {
@@ -84,7 +84,7 @@ function applyTheme(theme: Theme) {
 const firstScreen = (): Screen => {
   if (typeof location === 'undefined') return 'home';
   const path = location.pathname.slice(import.meta.env.BASE_URL.length).replace(/\/$/, '');
-  return /^(a-propos|en\/about)$/.test(path) ? 'about' : /^(nouveautes|en\/whats-new)$/.test(path) ? 'news' : 'home';
+  return /^(a-propos|en\/about)$/.test(path) ? 'about' : /^(nouveautes|en\/whats-new)$/.test(path) ? 'news' : /^(en\/)?mcp$/.test(path) ? 'mcp' : 'home';
 };
 
 export const useUi = create<UiState>((set) => ({

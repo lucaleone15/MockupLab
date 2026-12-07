@@ -13,6 +13,7 @@ import { useUi } from '@/store/ui';
 import { Home } from '@/home/Home';
 import { About } from '@/home/About';
 import { News } from '@/home/News';
+import { Mcp } from '@/home/Mcp';
 
 const webgl = hasWebGL2();
 
@@ -65,6 +66,8 @@ export function App() {
           <About />
         ) : screen === 'news' ? (
           <News />
+        ) : screen === 'mcp' ? (
+          <Mcp />
         ) : (
           <Suspense fallback={null}>
             <Editor screen={screen} />

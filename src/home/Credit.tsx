@@ -41,6 +41,19 @@ export function Credit({ about = true, links = true }: { about?: boolean; links?
             </a>
           </span>
         )}
+        <span>
+          <span aria-hidden className="mx-2">·</span>
+          <a
+            href={urlOf('mcp')}
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('mcp');
+            }}
+            className={link}
+          >
+            MCP
+          </a>
+        </span>
         {links &&
           [
             [PORTFOLIO, t('home.credit.portfolio')],

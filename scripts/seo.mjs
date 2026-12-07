@@ -30,4 +30,6 @@ export const AUTHOR = {
 export const ABOUT_PATH = { fr: '/a-propos', en: '/en/about' };
 /** The what's-new page's address in each language. */
 export const NEWS_PATH = { fr: '/nouveautes', en: '/en/whats-new' };
+/** The MCP page's address in each language. */
+export const MCP_PATH = { fr: '/mcp', en: '/en/mcp' };
 export const REPO = 'https://github.com/lucaleone15/MockupLab';

@@ -36,4 +36,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mockuplab.luca-leone.ch/en/whats-new"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mockuplab.luca-leone.ch/nouveautes"/>
   </url>
+  <url>
+    <loc>https://mockuplab.luca-leone.ch/mcp</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mockuplab.luca-leone.ch/mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mockuplab.luca-leone.ch/en/mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mockuplab.luca-leone.ch/mcp"/>
+  </url>
+  <url>
+    <loc>https://mockuplab.luca-leone.ch/en/mcp</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mockuplab.luca-leone.ch/mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mockuplab.luca-leone.ch/en/mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mockuplab.luca-leone.ch/mcp"/>
+  </url>
 </urlset>

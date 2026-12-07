@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { DropdownMenu } from 'radix-ui';
-import { Check, Compass, Ellipsis, Info, Keyboard, Languages, RotateCcw, Sparkles, SunMoon } from 'lucide-react';
+import { Bot, Check, Compass, Ellipsis, Info, Keyboard, Languages, RotateCcw, Sparkles, SunMoon } from 'lucide-react';
 import { useLang, useT } from '@/i18n';
 import { ResetDialog } from '@/app/ResetDialog';
 import { navigate } from './route';
@@ -79,6 +79,10 @@ export function MoreMenu({ tone }: { tone?: 'light' } = {}) {
             <DropdownMenu.Item className={row} data-testid="open-news" onSelect={() => navigate('news')}>
               <Sparkles size={15} />
               {t('more.news')}
+            </DropdownMenu.Item>
+            <DropdownMenu.Item className={row} data-testid="open-mcp" onSelect={() => navigate('mcp')}>
+              <Bot size={15} />
+              {t('more.mcp')}
             </DropdownMenu.Item>
             <DropdownMenu.Item className={row} data-testid="open-about" onSelect={() => navigate('about')}>
               <Info size={15} />

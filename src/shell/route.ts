@@ -15,6 +15,7 @@ export const SCREEN_PATH: Record<Screen, string> = {
   home: '',
   about: 'a-propos',
   news: 'nouveautes',
+  mcp: 'mcp',
   quick: 'rapide',
   project: 'projet',
   studio: 'studio',
@@ -28,10 +29,10 @@ export const urlOf = (screen: Screen, lang: Lang = useLang.getState().lang) =>
   BASE + (lang === 'en' ? 'en/' + (EN_PATH[screen] ?? SCREEN_PATH[screen]) : SCREEN_PATH[screen]);
 
 /** Screens that can be opened in this version. */
-export const AVAILABLE: Record<Screen, boolean> = { home: true, about: true, news: true, quick: true, project: true, studio: true };
+export const AVAILABLE: Record<Screen, boolean> = { home: true, about: true, news: true, mcp: true, quick: true, project: true, studio: true };
 
 /** Screens shown as a page to read (no editor, no project): the landing, the about and what's-new pages. */
-export const isPage = (screen: Screen) => screen === 'home' || screen === 'about' || screen === 'news';
+export const isPage = (screen: Screen) => screen === 'home' || screen === 'about' || screen === 'news' || screen === 'mcp';
 
 /** The modes, main one first: Studio · Rapide · Projet. */
 export const MODE_ORDER: Screen[] = ['studio', 'quick', 'project'];

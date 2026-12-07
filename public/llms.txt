@@ -17,6 +17,13 @@
 - Export: PNG, JPG or WebP up to 4K, transparent background available.
 - Three ways to work: Studio (the full 3D scene), Rapide/Quick (ready-made mockups from one image), Projet/Project (a matching pack for a client, with a presentation board).
 
+## MCP server (for AI assistants)
+
+- Package: `mockuplab-mcp` on npm. Claude Code: `claude mcp add mockuplab -- npx -y mockuplab-mcp`. Other clients: a stdio server running `npx -y mockuplab-mcp`.
+- Tools: `render_mockup` (images by file path or URL → a mock-up saved to disk, with a preview), `list_devices`, `list_scenes`.
+- Renders in a local headless Chrome; images are never uploaded. Needs Node.js 18+ and Chrome or Edge.
+- Guide: https://mockuplab.luca-leone.ch/en/mcp (French: https://mockuplab.luca-leone.ch/mcp)
+
 ## Good to know
 
 - Price: free, no watermark, no paid tier.

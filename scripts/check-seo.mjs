@@ -58,6 +58,8 @@ for (const [kind, lang, file, dict, url, other] of [
   ['about', 'en', 'en/about.html', en, `${SITE_URL}/en/about`, `${SITE_URL}/a-propos`],
   ['news', 'fr', 'nouveautes.html', fr, `${SITE_URL}/nouveautes`, `${SITE_URL}/en/whats-new`],
   ['news', 'en', 'en/whats-new.html', en, `${SITE_URL}/en/whats-new`, `${SITE_URL}/nouveautes`],
+  ['mcp', 'fr', 'mcp.html', fr, `${SITE_URL}/mcp`, `${SITE_URL}/en/mcp`],
+  ['mcp', 'en', 'en/mcp.html', en, `${SITE_URL}/en/mcp`, `${SITE_URL}/mcp`],
 ]) {
   const html = read(file);
   check(html.length > 0, `${file} exists`);
@@ -71,6 +73,7 @@ for (const [kind, lang, file, dict, url, other] of [
   check(attr(html, /<link rel="canonical" href="([^"]+)"/) === url, `${file}: canonical ${url}`);
   check(html.includes(`hreflang="${lang === 'fr' ? 'en' : 'fr'}" href="${other}"`), `${file}: hreflang to ${other}`);
   if (kind === 'about') check(/"@type":"AboutPage"/.test(html) && /"addressCountry":"CH"/.test(html), `${file}: AboutPage JSON-LD, author in Switzerland`);
+  else if (kind === 'mcp') check(/"@type":"WebPage"/.test(html) && html.includes('claude mcp add mockuplab'), `${file}: WebPage JSON-LD and the install command in the HTML`);
   else check(/"@type":"WebPage"/.test(html) && (body.match(/data-testid="release"/g) ?? []).length >= 5, `${file}: WebPage JSON-LD and the releases in the HTML`);
   check(new RegExp(`<div id="root" data-prerendered="${kind}">`).test(body), `${file}: ${kind} page marked as prerendered`);
 }

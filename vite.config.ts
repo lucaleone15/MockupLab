@@ -41,7 +41,7 @@ export default defineConfig(({ command, isPreview }) => ({
         navigateFallback: 'index.html',
         // English addresses get the English page (prerendered after the build; prerender.mjs adds it to the
         // precache): from the network when online, else that page
-        navigateFallbackDenylist: [/^\/en(\/|$)/, /^\/a-propos\/?$/, /^\/nouveautes\/?$/],
+        navigateFallbackDenylist: [/^\/en(\/|$)/, /^\/a-propos\/?$/, /^\/nouveautes\/?$/, /^\/mcp\/?$/],
         runtimeCaching: [
           {
             // the French about page, the same way
@@ -53,6 +53,11 @@ export default defineConfig(({ command, isPreview }) => ({
             urlPattern: ({ request, url }) => request.mode === 'navigate' && /^\/nouveautes\/?$/.test(url.pathname),
             handler: 'NetworkFirst',
             options: { cacheName: 'mockuplab-pages', networkTimeoutSeconds: 4, precacheFallback: { fallbackURL: 'nouveautes.html' } },
+          },
+          {
+            urlPattern: ({ request, url }) => request.mode === 'navigate' && /^\/mcp\/?$/.test(url.pathname),
+            handler: 'NetworkFirst',
+            options: { cacheName: 'mockuplab-pages', networkTimeoutSeconds: 4, precacheFallback: { fallbackURL: 'mcp.html' } },
           },
           {
             urlPattern: ({ request, url }) => request.mode === 'navigate' && /^\/en(\/|$)/.test(url.pathname),

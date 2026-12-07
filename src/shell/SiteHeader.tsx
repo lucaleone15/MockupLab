@@ -14,9 +14,10 @@ export const BAR = 'glass-float pointer-events-auto flex h-12 w-full items-cente
 /** The band that holds it (named for the screen change: the bar stays put while the page under it changes). */
 export const BAND = 'flex items-center px-3 max-md:px-2';
 
-/** The pages to read, in the bar. */
+/** The pages to read, in the bar (on a phone, no room for the MCP page: it is in the footer). */
 const PAGES: [Screen, I18nKey][] = [
   ['news', 'news.nav'],
+  ['mcp', 'mcp.nav'],
   ['about', 'home.credit.about'],
 ];
 
@@ -32,7 +33,7 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
   const { t } = useT();
   const screen = useUi((s) => s.screen);
   const hasProjects = useLibrary((s) => s.list.some(worth));
-  const link = 'flex h-8 items-center gap-2 rounded-full px-3 text-[13.5px] font-medium transition-colors hover:bg-surface-3 hover:text-fg';
+  const link = 'flex h-8 items-center whitespace-nowrap gap-2 rounded-full px-3 text-[13.5px] font-medium transition-colors hover:bg-surface-3 hover:text-fg';
   return (
     <div className={cx('sticky top-0 z-30 h-0', light ? 'text-[#1d1d1f]' : 'text-white')} data-theme={light ? 'light' : 'dark'}>
       <header className={BAND} style={{ height: TOP_BAR, viewTransitionName: 'top-bar' }}>
@@ -49,7 +50,7 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
                   e.preventDefault();
                   navigate(page);
                 }}
-                className={cx(link, screen === page ? 'text-fg' : 'text-fg-muted')}
+                className={cx(link, screen === page ? 'text-fg' : 'text-fg-muted', page === 'mcp' && 'max-sm:hidden')}
               >
                 {t(label)}
               </a>

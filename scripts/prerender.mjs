@@ -10,7 +10,7 @@ import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { ABOUT_PATH, AUTHOR, NEWS_PATH, HEAD, REPO, SITE_URL } from './seo.mjs';
+import { ABOUT_PATH, AUTHOR, MCP_PATH, NEWS_PATH, HEAD, REPO, SITE_URL } from './seo.mjs';
 import { fr } from '../src/i18n/fr.ts';
 import { en } from '../src/i18n/en.ts';
 
@@ -43,7 +43,7 @@ async function snapshot(path) {
 }
 
 /** The pages besides the landing: their addresses and the i18n prefix of their title and description. */
-const SUBPAGES = { about: ABOUT_PATH, news: NEWS_PATH };
+const SUBPAGES = { about: ABOUT_PATH, news: NEWS_PATH, mcp: MCP_PATH };
 const metaOf = (kind, lang) => {
   const dict = lang === 'en' ? en : fr;
   return kind === 'home' ? HEAD[lang] : { ...HEAD[lang], title: dict[`${kind}.meta.title`], description: dict[`${kind}.meta.description`] };
@@ -59,7 +59,7 @@ function headFor(lang, faq, kind) {
   const alternates = paths ? { fr: SITE_URL + paths.fr, en: SITE_URL + paths.en } : { fr: `${SITE_URL}/`, en: `${SITE_URL}/en/` };
   const image = SITE_URL + h.ogImage;
   const person = { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url, sameAs: AUTHOR.sameAs, jobTitle: AUTHOR.jobTitle[lang], address: { '@type': 'PostalAddress', addressCountry: 'CH' } };
-  const ld = kind === 'news'
+  const ld = kind === 'news' || kind === 'mcp'
     ? {
         '@context': 'https://schema.org',
         '@graph': [
@@ -124,7 +124,7 @@ function headFor(lang, faq, kind) {
     // the static landing is for phones, crawlers and still motion; editor addresses keep the splash
     // (!important: the splash carries an inline display)
     `<style>[data-splash]{display:none!important}html.app-route #root[data-prerendered]{display:none}html.app-route [data-splash]{display:grid!important;position:fixed;inset:0}</style>`,
-    `<script>if(!/^\\/((en\\/?)?|a-propos\\/?|en\\/about\\/?|nouveautes\\/?|en\\/whats-new\\/?)$/.test(location.pathname))document.documentElement.classList.add('app-route')</script>`,
+    `<script>if(!/^\\/((en\\/?)?|a-propos\\/?|en\\/about\\/?|nouveautes\\/?|en\\/whats-new\\/?|mcp\\/?|en\\/mcp\\/?)$/.test(location.pathname))document.documentElement.classList.add('app-route')</script>`,
   ].join('\n    ');
 }
 
@@ -142,6 +142,8 @@ const PAGES = [
   { lang: 'en', kind: 'about', path: ABOUT_PATH.en, out: 'dist/en/about.html' },
   { lang: 'fr', kind: 'news', path: NEWS_PATH.fr, out: 'dist/nouveautes.html' },
   { lang: 'en', kind: 'news', path: NEWS_PATH.en, out: 'dist/en/whats-new.html' },
+  { lang: 'fr', kind: 'mcp', path: MCP_PATH.fr, out: 'dist/mcp.html' },
+  { lang: 'en', kind: 'mcp', path: MCP_PATH.en, out: 'dist/en/mcp.html' },
 ];
 for (const { lang, kind, path, out } of PAGES) {
   const { html, faq } = await snapshot(path);
@@ -176,7 +178,7 @@ if (entry) rmSync(`dist/${entry}`);
 const rev = (f) => createHash('md5').update(readFileSync(f)).digest('hex');
 let sw = readFileSync('dist/sw.js', 'utf8');
 const before = sw;
-const pages = ['index.html', 'en/index.html', 'a-propos.html', 'en/about.html', 'nouveautes.html', 'en/whats-new.html'];
+const pages = ['index.html', 'en/index.html', 'a-propos.html', 'en/about.html', 'nouveautes.html', 'en/whats-new.html', 'mcp.html', 'en/mcp.html'];
 sw = sw.replace(/\{url:"index\.html",revision:"[0-9a-f]+"\}/, pages.map((f) => `{url:"${f}",revision:"${rev(`dist/${f}`)}"}`).join(','));
 if (sw === before) throw new Error('index.html not found in the service worker precache list');
 writeFileSync('dist/sw.js', sw);

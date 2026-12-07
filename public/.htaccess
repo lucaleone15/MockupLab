@@ -15,6 +15,9 @@ RewriteRule ^en/about/?$ /en/about.html [L]
 # what's new, the same way
 RewriteRule ^nouveautes/?$ /nouveautes.html [L]
 RewriteRule ^en/whats-new/?$ /en/whats-new.html [L]
+# the MCP page
+RewriteRule ^mcp/?$ /mcp.html [L]
+RewriteRule ^en/mcp/?$ /en/mcp.html [L]
 RewriteRule ^en(/.*)?$ /en/index.html [L]
 RewriteRule ^ /index.html [L]
 
