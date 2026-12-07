@@ -15,6 +15,14 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    date: '2026-12-07',
+    title: { fr: 'Créer des mock-ups depuis Claude', en: 'Make mock-ups from Claude' },
+    items: [
+      { tag: 'new', fr: 'Un serveur MCP : demande un mock-up à Claude (ou à une autre IA) en une phrase, il crée l’image sur ton ordinateur. Rien n’est envoyé.', en: 'An MCP server: ask Claude (or another AI) for a mock-up in one sentence, and it renders the picture on your computer. Nothing is uploaded.' },
+      { tag: 'new', fr: 'Une page MCP qui explique comment l’installer dans Claude Code, Claude Desktop ou Cursor, et quoi lui demander.', en: 'An MCP page that shows how to install it in Claude Code, Claude Desktop or Cursor, and what to ask.' },
+    ],
+  },
+  {
     date: '2026-11-25',
     title: { fr: 'Une page À propos, et une seule barre partout', en: 'An About page, and one bar everywhere' },
     items: [
