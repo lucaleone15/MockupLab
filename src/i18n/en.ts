@@ -685,7 +685,7 @@ export const en: Record<keyof typeof fr, string> = {
   'mcp.eyebrow': 'MCP · for Claude and other AIs',
   'mcp.title': 'Ask Claude for your mock-up.',
   'mcp.lead': 'With the MockupLab MCP server, your AI assistant makes the mock-ups for you. Give it an image and say what you want: it picks the device, the set and the framing, and the picture lands in your Downloads folder.',
-  'mcp.caption': 'This picture was made by the MCP, from one sentence.',
+  'mcp.caption': 'Made by the MCP from one sentence: “Put my app on a phone, light background.”',
   'mcp.what.title': 'What’s an MCP?',
   'mcp.what.body': 'MCP (Model Context Protocol) is a standard way to give an AI tools. Once MockupLab is plugged in, Claude can make mock-ups: it opens the Studio in an invisible browser on your computer, places your images and exports the render, as if you did it yourself.',
   'mcp.install.title': 'Install',

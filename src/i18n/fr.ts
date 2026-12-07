@@ -683,7 +683,7 @@ export const fr = {
   'mcp.eyebrow': 'MCP · pour Claude et les autres IA',
   'mcp.title': 'Demande ton mock-up à Claude.',
   'mcp.lead': 'Avec le serveur MCP de MockupLab, ton assistant IA crée les mock-ups pour toi. Tu lui donnes une image et ce que tu veux, il choisit l’appareil, le décor et le cadrage, et l’image arrive dans ton dossier Téléchargements.',
-  'mcp.caption': 'Cette image a été créée par le MCP, en une phrase.',
+  'mcp.caption': 'Créée par le MCP, à partir d’une seule phrase : « Mets mon app sur un téléphone, fond clair. »',
   'mcp.what.title': 'C’est quoi, un MCP ?',
   'mcp.what.body': 'MCP (Model Context Protocol) est un standard qui donne des outils à une IA. Une fois MockupLab branché, Claude sait créer des mock-ups : il lance le Studio dans un navigateur invisible sur ton ordinateur, place tes images et exporte le rendu, comme si tu le faisais toi-même.',
   'mcp.install.title': 'Installer',
