@@ -57,6 +57,16 @@ Tes projets s'enregistrent tout seuls dans ton navigateur, et chaque export gard
 
 Ouvre [mockuplab.luca-leone.ch](https://mockuplab.luca-leone.ch/) ([English](https://mockuplab.luca-leone.ch/en/)). Rien à installer, aucun compte. Si tu veux, le site s'installe comme une app et marche hors ligne.
 
+## Depuis Claude (MCP)
+
+MockupLab a aussi un serveur [MCP](https://modelcontextprotocol.io) : demande à Claude (ou à une autre IA) « mets cette capture sur un téléphone, studio sombre » et il crée l'image. Le rendu se fait dans un navigateur sur ton ordinateur, rien n'est envoyé.
+
+```bash
+claude mcp add mockuplab -- npx -y mockuplab-mcp
+```
+
+Pour Claude Desktop et les autres : [mcp/README.md](mcp/README.md).
+
 ## Développement
 
 Il faut Node.js 20 ou plus récent.

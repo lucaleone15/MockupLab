@@ -1,0 +1,28 @@
+{
+  "name": "mockuplab-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for MockupLab: render 3D device and print mock-ups (phones, laptops, posters, packaging…) from Claude or any MCP client. Free, local, nothing uploaded.",
+  "license": "MIT",
+  "author": "Luca Leone (https://luca-leone.ch)",
+  "homepage": "https://mockuplab.luca-leone.ch",
+  "repository": { "type": "git", "url": "git+https://github.com/lucaleone15/MockupLab.git", "directory": "mcp" },
+  "keywords": ["mcp", "model-context-protocol", "mockup", "mock-up", "3d", "claude", "design", "screenshot"],
+  "type": "module",
+  "bin": { "mockuplab-mcp": "dist/index.js" },
+  "files": ["dist", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "playwright": "^1.65.2",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
